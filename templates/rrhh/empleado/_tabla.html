@@ -1,0 +1,50 @@
+{% load rrhh_extras %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr>
+        <th>Empleado</th><th>CI</th><th>Cargo</th><th>Contrato</th><th>Estado</th><th></th>
+      </tr></thead>
+      <tbody>
+      {% for e in empleados %}
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              {% if e.foto %}<img class="avatar" src="{{ e.foto.url }}" alt="">
+              {% else %}<span class="avatar">{{ e.nombre1|slice:":1" }}{{ e.apellido1|slice:":1" }}</span>{% endif %}
+              <div><a class="fw-semibold text-decoration-none" href="{% url 'empleado_detail' e.pk %}">{{ e.nombre_completo }}</a>
+                <div class="small text-secondary">{{ e.edad }} años</div></div>
+            </div>
+          </td>
+          <td>{{ e.cedula|ocultar:perms }} {% if perms.rrhh.ver_datos_sensibles %}{{ e.extension }}{% endif %}</td>
+          <td>{{ e.cargo }}</td>
+          <td>{{ e.tipo_contrato }}
+            {% if e.contrato_por_vencer %}<span class="badge text-bg-warning">Vence {{ e.fecha_fin_contrato|date:"d/m" }}</span>{% endif %}</td>
+          <td><span class="badge {% if e.esta_activo %}text-bg-success{% else %}text-bg-secondary{% endif %}">{{ e.get_estado_display }}</span></td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'empleado_detail' e.pk %}">Ver</a>
+            {% if perms.rrhh.change_empleado %}
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'empleado_update' e.pk %}">Editar</a>{% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-center text-secondary py-4">No se encontraron empleados con ese criterio.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if is_paginated %}
+<nav class="mt-3" aria-label="Paginación">
+  <ul class="pagination mb-0">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?{{ qs_base }}&page={{ page_obj.previous_page_number }}"
+          hx-get="?{{ qs_base }}&page={{ page_obj.previous_page_number }}" hx-target="#tabla-empleados" hx-push-url="true">Anterior</a></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">Página {{ page_obj.number }} de {{ paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?{{ qs_base }}&page={{ page_obj.next_page_number }}"
+          hx-get="?{{ qs_base }}&page={{ page_obj.next_page_number }}" hx-target="#tabla-empleados" hx-push-url="true">Siguiente</a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}

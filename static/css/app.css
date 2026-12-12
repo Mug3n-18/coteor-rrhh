@@ -1,0 +1,75 @@
+/* ===================== Tema (claro / oscuro) ===================== */
+:root, [data-bs-theme="light"] {
+  --ink: #0a2540;            /* azul oscuro de la barra lateral */
+  --ink-soft: #14407a;
+  --accent: #0e7c66;
+  --accent-soft: #d9f0ea;
+  --paper: #f4f6f8;
+  --topbar-bg: #ffffff;
+  --thead-bg: #eef1f5;
+  --bs-link-color-rgb: 14, 124, 102;
+  --bs-link-hover-color-rgb: 10, 92, 75;
+  --bs-body-font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+[data-bs-theme="dark"] {
+  --ink: #06182e;
+  --ink-soft: #102f55;
+  --accent: #0e7c66;
+  --accent-soft: #123b34;
+  --paper: #0d131a;
+  --topbar-bg: #151c25;
+  --thead-bg: #1b2530;
+  --bs-link-color-rgb: 79, 209, 176;
+  --bs-link-hover-color-rgb: 122, 226, 200;
+}
+body { background: var(--paper); }
+.main-col { min-width: 0; background: var(--paper); }
+
+/* ===================== Barra lateral ===================== */
+/* Bootstrap deja `.offcanvas-lg` transparente (!important) en pantallas grandes: se fuerza el azul. */
+.sidebar { background-color: var(--ink) !important; color: #c9d3de; width: 250px; }
+.sidebar .brand { padding: 1.25rem 1.25rem 1rem; border-bottom: 1px solid var(--ink-soft); }
+.sidebar .brand strong { color: #fff; font-size: 1.1rem; display: block; letter-spacing: .3px; }
+.sidebar .brand small { color: #9db4cf; }
+.sidebar .nav-link { color: #d3deeb; padding: .6rem 1.25rem; border-left: 3px solid transparent; }
+.sidebar .nav-link:hover { background: var(--ink-soft); color: #fff; }
+.sidebar .nav-link.active { background: var(--ink-soft); color: #fff; border-left-color: #3ecf9f; }
+.sidebar .nav-heading { padding: 1rem 1.25rem .35rem; font-size: .8rem; color: #7f98b5; text-transform: uppercase; letter-spacing: .6px; }
+@media (min-width: 992px) {
+  .sidebar { position: sticky !important; top: 0; height: 100vh; overflow-y: auto; flex: 0 0 250px !important; width: 250px !important; }
+}
+
+/* ===================== Componentes ===================== */
+.topbar { background: var(--topbar-bg); border-bottom: 1px solid var(--bs-border-color); }
+.card { border: 1px solid var(--bs-border-color); border-radius: .5rem; }
+.stat { font-size: 2rem; font-weight: 600; line-height: 1.1; }
+.table > :not(caption) > * > * { padding: .65rem .75rem; }
+.table thead th { background: var(--thead-bg); font-weight: 600; font-size: .875rem; border-bottom: 0; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--accent-soft);
+  color: rgb(var(--bs-link-color-rgb)); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; }
+.avatar-lg { width: 120px; height: 120px; font-size: 2.5rem; }
+.btn-primary { --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: #0a5c4b; --bs-btn-hover-border-color: #0a5c4b;
+  --bs-btn-active-bg: #0a5c4b; --bs-btn-active-border-color: #0a5c4b; }
+.htmx-request .table { opacity: .55; transition: opacity .15s; }
+dl.datos dt { font-weight: 500; color: var(--bs-secondary-color); }
+dl.datos dd { margin-bottom: .6rem; }
+
+/* Botón sol / luna */
+.theme-toggle { width: 2.1rem; height: 2.1rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+[data-bs-theme="light"] .icon-sun, [data-bs-theme="dark"] .icon-moon { display: none; }
+[data-bs-theme="dark"] .icon-sun { color: #ffc107; }
+
+/* Ajustes del modo oscuro para clases de Bootstrap con color fijo */
+[data-bs-theme="dark"] .bg-white { background-color: var(--bs-body-bg) !important; }
+[data-bs-theme="dark"] .table-light { --bs-table-bg: var(--thead-bg); --bs-table-color: var(--bs-body-color); --bs-table-border-color: var(--bs-border-color); color: var(--bs-body-color); }
+[data-bs-theme="dark"] .table-danger { --bs-table-bg: rgba(220, 53, 69, .22); --bs-table-color: var(--bs-body-color); --bs-table-border-color: rgba(220, 53, 69, .35); color: var(--bs-body-color); }
+
+/* ===================== Impresión ===================== */
+@media print {
+  .sidebar, .topbar, footer, .no-print, .alert { display: none !important; }
+  .d-lg-flex { display: block !important; }
+  main { padding: 0 !important; }
+  .card { border: 0; box-shadow: none; }
+  body, .main-col { background: #fff; }
+}

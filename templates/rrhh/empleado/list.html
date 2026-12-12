@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Empleados{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0">Empleados</h1>
+  {% if perms.rrhh.add_empleado %}
+    <a class="btn btn-primary" href="{% url 'empleado_create' %}"><i class="bi bi-plus-lg me-1"></i>Nuevo empleado</a>
+  {% endif %}
+</div>
+
+<form class="row g-2 mb-3" hx-get="{% url 'empleado_list' %}" hx-target="#tabla-empleados"
+      hx-trigger="input delay:300ms, submit" hx-push-url="true" hx-indicator="#tabla-empleados">
+  <div class="col-md-6 col-lg-5">
+    <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por nombre, apellido o CI"
+           autocomplete="off" aria-label="Buscar empleado">
+  </div>
+  <div class="col-md-3 col-lg-2">
+    <select name="estado" class="form-select" aria-label="Estado">
+      <option value="ACTIVO" {% if estado == 'ACTIVO' %}selected{% endif %}>Activos</option>
+      <option value="INACTIVO" {% if estado == 'INACTIVO' %}selected{% endif %}>Dados de baja</option>
+      <option value="TODOS" {% if estado == 'TODOS' %}selected{% endif %}>Todos</option>
+    </select>
+  </div>
+</form>
+
+<div id="tabla-empleados">{% include "rrhh/empleado/_tabla.html" %}</div>
+{% endblock %}

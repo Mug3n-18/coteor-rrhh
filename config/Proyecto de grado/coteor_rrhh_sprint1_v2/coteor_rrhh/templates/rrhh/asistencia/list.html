@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Asistencia{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0">{% if ver_todos %}Asistencia{% else %}Mi asistencia{% endif %}</h1>
+  {% if perms.rrhh.add_asistencia %}
+    <a class="btn btn-primary" href="{% url 'asistencia_create' %}"><i class="bi bi-plus-lg me-1"></i>Registrar asistencia</a>
+  {% endif %}
+</div>
+
+<form class="row g-2 mb-3" hx-get="{% url 'asistencia_list' %}" hx-target="#tabla-asistencia"
+      hx-trigger="input delay:300ms, submit" hx-push-url="true">
+  {% if ver_todos %}
+  <div class="col-md-4">
+    <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por nombre" autocomplete="off" aria-label="Buscar">
+  </div>
+  <div class="col-md-4">
+    <select name="empleado" class="form-select" aria-label="Empleado">
+      <option value="">Todos los empleados</option>
+      {% for e in empleados %}<option value="{{ e.pk }}" {% if e.pk|stringformat:"s" == empleado_sel %}selected{% endif %}>{{ e.nombre_completo }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <div class="col-6 col-md-2">
+    <select name="mes" class="form-select" aria-label="Mes">
+      {% for n, nombre in meses %}<option value="{{ n }}" {% if n == mes %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md-2">
+    <input type="number" name="anio" value="{{ anio }}" min="2000" max="2100" class="form-control" aria-label="Año">
+  </div>
+</form>
+
+<div id="tabla-asistencia">{% include "rrhh/asistencia/_tabla.html" %}</div>
+{% endblock %}

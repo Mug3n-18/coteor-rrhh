@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="h4 mb-4">Hola, {{ user.get_full_name|default:user.username }}</h1>
+
+{% if not puede_ver_panel %}
+  <div class="card p-4">
+    <p class="text-secondary">Aquí puedes consultar tu asistencia{% if not perms.rrhh.view_asistencia %} y tus recibos de sueldo{% endif %}.</p>
+    <div class="d-flex gap-2">{% if perms.rrhh.ver_mi_asistencia %}<a class="btn btn-primary" href="{% url 'asistencia_list' %}">Ver mi asistencia</a>{% endif %}
+    {% if perms.rrhh.ver_mi_recibo %}<a class="btn btn-outline-primary" href="{% url 'recibo_form' %}">Ver mi recibo</a>{% endif %}</div>
+  </div>
+{% else %}
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="card p-3">
+    <div class="text-secondary">Empleados activos</div><div class="stat">{{ total_activos }}</div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card p-3">
+    <div class="text-secondary">Planilla del mes (líquido)</div>
+    <div class="stat">{% if planilla_mes %}Bs {{ planilla_mes|floatformat:2 }}{% else %}<span class="fs-6 text-secondary">Sin generar</span>{% endif %}</div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card p-3">
+    <div class="text-secondary">Permisos pendientes</div><div class="stat">{{ permisos_pendientes }}</div></div></div>
+  <div class="col-sm-6 col-xl-3"><a class="text-decoration-none text-reset" href="{% url 'contrato_list' %}?alerta=1"><div class="card p-3 {% if contratos_por_vencer %}border-danger{% endif %}">
+    <div class="text-secondary">Contratos por vencer (30 días)</div><div class="stat {% if contratos_por_vencer %}text-danger{% endif %}">{{ contratos_por_vencer|length }}</div></div></a></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100">
+    <div class="card-header bg-white fw-semibold">Cumpleaños de {{ hoy|date:"F" }}</div>
+    <ul class="list-group list-group-flush">
+      {% for e in cumpleanios %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ e.nombre_completo }}</span>
+          <span class="text-secondary">{{ e.fecha_nac|date:"j" }} · {{ e.edad|add:1 }} años</span></li>
+      {% empty %}<li class="list-group-item text-secondary">Nadie cumple años este mes.</li>{% endfor %}
+    </ul></div></div>
+  <div class="col-lg-6"><div class="card h-100">
+    <div class="card-header bg-white fw-semibold">Contratos que vencen en 30 días</div>
+    <ul class="list-group list-group-flush">
+      {% for e in contratos_por_vencer %}
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ e.nombre_completo }} <small class="text-secondary">({{ e.tipo_contrato }})</small></span>
+          <span class="text-danger">{{ e.fecha_fin_contrato|date:"d/m/Y" }}</span></li>
+      {% empty %}<li class="list-group-item text-secondary">No hay contratos por vencer.</li>{% endfor %}
+    </ul></div></div>
+  {% if actividad %}
+  <div class="col-12"><div class="card">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between">Actividad reciente <a class="small" href="{% url 'auditoria_list' %}">Ver todo</a></div>
+    <ul class="list-group list-group-flush">
+      {% for a in actividad %}<li class="list-group-item d-flex justify-content-between gap-3"><span>{{ a.accion }}</span>
+        <span class="text-secondary small text-nowrap">{{ a.usuario.username }} · {{ a.fecha|date:"d/m H:i" }}</span></li>{% endfor %}
+    </ul></div></div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

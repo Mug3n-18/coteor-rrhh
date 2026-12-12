@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load rrhh_extras %}
+{% block title %}Planilla {{ periodo }}{% endblock %}
+{% block head %}<style media="print">@page { size: A4 landscape; margin: 10mm; } body { font-size: 9px; }</style>{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h4 mb-0">Planilla {{ periodo }} · Personal {{ object.get_tipo_display }}</h1>
+    <div class="text-secondary small">COTEOR R.L. · generada por {{ object.generado_por.username }} el {{ object.fecha_generacion|date:"d/m/Y H:i" }}</div>
+  </div>
+  <div class="d-flex gap-2 no-print">
+    <a class="btn btn-outline-secondary" href="{% url 'planilla_list' %}">Volver</a>
+    <a class="btn btn-success" href="{% url 'planilla_excel' object.pk %}"><i class="bi bi-file-earmark-excel me-1"></i>Exportar a Excel</a>
+    <button class="btn btn-outline-dark" onclick="window.print()"><i class="bi bi-printer me-1"></i>Imprimir</button>
+    {% if perms.rrhh.delete_planilla %}<a class="btn btn-outline-danger" href="{% url 'planilla_delete' object.pk %}">Eliminar</a>{% endif %}
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="card p-3"><div class="text-secondary small">Empleados</div><div class="stat">{{ detalles|length }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card p-3"><div class="text-secondary small">Total ganado</div><div class="stat fs-4">{{ object.total_ganado|floatformat:"2g" }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card p-3"><div class="text-secondary small">Total descuentos</div><div class="stat fs-4">{{ object.total_descuentos|floatformat:"2g" }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card p-3"><div class="text-secondary small">Líquido pagable</div><div class="stat fs-4 text-success">{{ object.liquido_pagable|floatformat:"2g" }}</div></div></div>
+</div>
+
+<div class="card"><div class="table-responsive">
+  <table class="table table-sm table-hover align-middle mb-0" style="font-size: .8rem;">
+    <thead><tr>
+      <th>#</th><th>Empleado</th><th class="text-end">Haber básico</th><th class="text-end">Antigüedad</th><th class="text-end">H. extras</th>
+      <th class="text-end">Rec. noct.</th><th class="text-end">Feriados</th><th class="text-end">Domingos</th><th class="text-end">Sin goce</th>
+      <th class="text-end">Total ganado</th><th class="text-end">Jubil. 10%</th><th class="text-end">Riesgo 1,71%</th><th class="text-end">AFP 0,5%</th>
+      <th class="text-end">Solid. 0,5%</th><th class="text-end">RC-IVA</th><th class="text-end">Líquido</th><th class="no-print"></th>
+    </tr></thead>
+    <tbody>
+    {% for d in detalles %}
+      <tr>
+        <td>{{ forloop.counter }}</td><td class="text-nowrap">{{ d.empleado.nombre_completo }}</td>
+        <td class="text-end">{{ d.haber_basico|floatformat:"2g" }}</td><td class="text-end">{{ d.bono_antiguedad|floatformat:"2g" }}</td>
+        <td class="text-end">{{ d.horas_extras|floatformat:"2g" }}</td><td class="text-end">{{ d.recargo_nocturno|floatformat:"2g" }}</td>
+        <td class="text-end">{{ d.horas_extras_domingo|floatformat:"2g" }}</td><td class="text-end">{{ d.domingos_trabajados|floatformat:"2g" }}</td>
+        <td class="text-end {% if d.descuento_sin_goce %}text-danger{% endif %}">{% if d.descuento_sin_goce %}-{{ d.descuento_sin_goce|floatformat:"2g" }}{% else %}0,00{% endif %}</td>
+        <td class="text-end fw-semibold">{{ d.total_ganado|floatformat:"2g" }}</td>
+        <td class="text-end">{{ d.jubilacion_10|floatformat:"2g" }}</td><td class="text-end">{{ d.riesgo_comun_171|floatformat:"2g" }}</td>
+        <td class="text-end">{{ d.comision_afp_05|floatformat:"2g" }}</td><td class="text-end">{{ d.aporte_solidario_05|floatformat:"2g" }}</td>
+        <td class="text-end">{{ d.rc_iva|floatformat:"2g" }}</td><td class="text-end fw-semibold">{{ d.liquido_pagable|floatformat:"2g" }}</td>
+        <td class="no-print text-end">{% if perms.rrhh.ver_todos_recibos %}<a class="btn btn-sm btn-outline-secondary py-0" target="_blank"
+            href="{% url 'recibo_pdf' %}?empleado={{ d.empleado_id }}&mes={{ object.mes }}&anio={{ object.anio }}">Recibo</a>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr class="fw-bold table-light"><td colspan="9">TOTALES</td><td class="text-end">{{ object.total_ganado|floatformat:"2g" }}</td>
+      <td colspan="5" class="text-end">Descuentos: {{ object.total_descuentos|floatformat:"2g" }}</td><td class="text-end">{{ object.liquido_pagable|floatformat:"2g" }}</td><td class="no-print"></td></tr></tfoot>
+  </table></div></div>
+
+<div class="card mt-3"><div class="card-body small">
+  <strong>Aportes patronales (referencial, sobre total ganado):</strong>
+  CNS 10%: {{ patronales.cns_10|floatformat:"2g" }} · Riesgo profesional 1,71%: {{ patronales.riesgo_171|floatformat:"2g" }} ·
+  Aporte solidario 3%: {{ patronales.solidario_3|floatformat:"2g" }} · Provivienda 2%: {{ patronales.provivienda_2|floatformat:"2g" }} ·
+  <strong>Total: {{ patronales.total|floatformat:"2g" }}</strong>
+</div></div>
+{% endblock %}

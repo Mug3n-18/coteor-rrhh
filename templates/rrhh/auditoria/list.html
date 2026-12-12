@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Auditoría{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0">Auditoría</h1>
+  <a class="btn btn-success" id="btn-excel" href="{% url 'auditoria_excel' %}?{{ qs_base }}"><i class="bi bi-file-earmark-excel me-1"></i>Exportar a Excel</a>
+</div>
+<form class="row g-2 mb-3" id="filtros" hx-get="{% url 'auditoria_list' %}" hx-target="#tabla-auditoria"
+      hx-trigger="input delay:300ms, submit" hx-push-url="true">
+  <div class="col-md-3"><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar en la acción" autocomplete="off" aria-label="Buscar"></div>
+  <div class="col-6 col-md-2"><select name="usuario" class="form-select" aria-label="Usuario"><option value="">Todos los usuarios</option>
+    {% for u in usuarios %}<option value="{{ u.pk }}" {% if usuario_sel == u.pk|stringformat:"s" %}selected{% endif %}>{{ u.username }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-2"><select name="tabla" class="form-select" aria-label="Tabla"><option value="">Todas las tablas</option>
+    {% for t in tablas %}<option value="{{ t }}" {% if tabla_sel == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-2"><input type="date" name="desde" value="{{ desde }}" class="form-control" aria-label="Desde"></div>
+  <div class="col-6 col-md-2"><input type="date" name="hasta" value="{{ hasta }}" class="form-control" aria-label="Hasta"></div>
+  <div class="col-md-1"><a class="btn btn-outline-secondary w-100" href="{% url 'auditoria_list' %}" title="Limpiar filtros"><i class="bi bi-x-lg"></i></a></div>
+</form>
+<div id="tabla-auditoria">{% include "rrhh/auditoria/_tabla.html" %}</div>
+<script>
+/* El botón de Excel exporta con los mismos filtros que se ven en pantalla */
+document.getElementById('filtros').addEventListener('input', function () {
+  document.getElementById('btn-excel').href = "{% url 'auditoria_excel' %}?" + new URLSearchParams(new FormData(this)).toString();
+});
+</script>
+{% endblock %}

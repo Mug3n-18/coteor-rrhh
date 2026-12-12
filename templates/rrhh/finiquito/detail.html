@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Finiquito{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Finiquito · {{ object.empleado.nombre_completo }}</h1>
+  <div class="d-flex gap-2 no-print"><a class="btn btn-outline-secondary" href="{% url 'finiquito_list' %}">Volver</a>
+    <button class="btn btn-outline-dark" onclick="window.print()"><i class="bi bi-printer me-1"></i>Imprimir</button></div>
+</div>
+<div class="card p-4" style="max-width: 720px;">
+  <div class="mb-3"><strong>COTEOR R.L.</strong> · Liquidación de beneficios sociales</div>
+  <dl class="datos row">
+    <dt class="col-sm-5">Empleado</dt><dd class="col-sm-7">{{ object.empleado.nombre_completo }}</dd>
+    <dt class="col-sm-5">Cargo</dt><dd class="col-sm-7">{{ object.empleado.cargo }}</dd>
+    <dt class="col-sm-5">Fecha de ingreso</dt><dd class="col-sm-7">{{ object.empleado.fecha_ingreso|date:"d/m/Y" }}</dd>
+    <dt class="col-sm-5">Fecha de retiro</dt><dd class="col-sm-7">{{ object.fecha_retiro|date:"d/m/Y" }} · {{ anios|floatformat:2 }} años trabajados</dd>
+    <dt class="col-sm-5">Sueldo básico</dt><dd class="col-sm-7">Bs {{ object.empleado.sueldo_basico|floatformat:"2g" }}</dd>
+    <dt class="col-sm-5">Motivo</dt><dd class="col-sm-7">{{ object.motivo }}</dd>
+  </dl>
+  <table class="table mb-0">
+    <tr><td>Aguinaldo proporcional ({{ dias_gestion }} días de la gestión)</td><td class="text-end">{{ object.aguinaldo_proporcional|floatformat:"2g" }}</td></tr>
+    <tr><td>Prima proporcional (neta de 13%)</td><td class="text-end">{{ object.prima_proporcional|floatformat:"2g" }}</td></tr>
+    <tr><td>Indemnización (1 sueldo por año)</td><td class="text-end">{{ object.indemnizacion|floatformat:"2g" }}</td></tr>
+    <tr class="table-light fw-bold fs-5"><td>TOTAL A PAGAR</td><td class="text-end">Bs {{ object.total_pagar|floatformat:"2g" }}</td></tr>
+  </table>
+</div>
+{% endblock %}

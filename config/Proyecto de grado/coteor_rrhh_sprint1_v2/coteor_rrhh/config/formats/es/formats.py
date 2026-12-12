@@ -1,0 +1,4 @@
+# Formato numérico boliviano: 3.928,05
+DECIMAL_SEPARATOR = ","
+THOUSAND_SEPARATOR = "."
+NUMBER_GROUPING = 3

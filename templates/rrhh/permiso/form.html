@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Nuevo permiso{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Nuevo permiso</h1>
+<form method="post" novalidate style="max-width: 760px;">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="card mb-3"><div class="card-body"><div class="row g-3">
+    {% include "rrhh/empleado/_campo.html" with field=form.empleado col=6 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.tipo col=6 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.fecha_inicio col=4 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.fecha_fin col=4 %}
+    <div class="col-md-4"><label class="form-label">Días</label><input id="dias-calc" class="form-control" value="—" disabled></div>
+    {% include "rrhh/empleado/_campo.html" with field=form.motivo col=12 %}
+    <div class="col-12"><div class="form-check">
+      {{ form.con_goce }}<label class="form-check-label" for="{{ form.con_goce.id_for_label }}">Con goce de haber</label>
+      <div class="form-text">Si lo desmarcas, los días se descontarán en la planilla del mes (Sprint 3).</div>
+    </div></div>
+  </div></div></div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Solicitar permiso</button>
+    <a class="btn btn-outline-secondary" href="{% url 'permiso_list' %}">Cancelar</a>
+  </div>
+</form>
+<script>
+(function () {
+  const i = document.getElementById('id_fecha_inicio'), f = document.getElementById('id_fecha_fin'), d = document.getElementById('dias-calc');
+  function calc() {
+    if (!i.value || !f.value) { d.value = '—'; return; }
+    const n = Math.round((new Date(f.value) - new Date(i.value)) / 86400000) + 1;
+    d.value = n > 0 ? n : 'Fecha fin inválida';
+  }
+  i.addEventListener('change', calc); f.addEventListener('change', calc); calc();
+})();
+</script>
+{% endblock %}

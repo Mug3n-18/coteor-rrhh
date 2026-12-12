@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ titulo }}</h1>
+<form method="post" novalidate style="max-width: 760px;">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="card mb-3"><div class="card-body"><div class="row g-3">
+    {% include "rrhh/empleado/_campo.html" with field=form.empleado col=6 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.fecha col=6 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.hora_ingreso col=6 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.hora_salida col=6 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.observacion col=12 %}
+    <p class="text-secondary small mb-0">Las horas trabajadas, extra (sobre 48 h semanales) y nocturnas (20:00–06:00) se calculan automáticamente. Si la salida es menor que el ingreso, el turno cruza la medianoche.</p>
+  </div></div></div>
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar asistencia</button>
+    <a class="btn btn-outline-secondary" href="{% url 'asistencia_list' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

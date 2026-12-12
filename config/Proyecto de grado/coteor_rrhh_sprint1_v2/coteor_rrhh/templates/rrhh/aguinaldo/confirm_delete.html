@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Eliminar {{ object.tipo }}{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width: 620px;">
+  <h1 class="h5">Eliminar {{ object.tipo }} {{ object.gestion }}</h1>
+  <p class="text-secondary mb-2">Se eliminará el cálculo de <strong>{{ object.empleado.nombre_completo }}</strong>
+    (líquido Bs {{ object.liquido_pagable|floatformat:"2g" }}). Esta acción no se puede deshacer y queda registrada en Auditoría.</p>
+  <form method="post" class="d-flex gap-2 mt-2">{% csrf_token %}
+    <button class="btn btn-danger">Sí, eliminar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'aguinaldo_list' %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

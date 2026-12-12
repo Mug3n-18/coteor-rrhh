@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Sin permiso{% endblock %}
+{% block content %}
+<div class="card p-4 text-center">
+  <h1 class="h4">No tienes permiso para esta acción</h1>
+  <p class="text-secondary">Tu rol no incluye acceso a esta sección. Si crees que es un error, consulta al administrador.</p>
+  <div><a class="btn btn-primary" href="{% url 'dashboard' %}">Volver al inicio</a></div>
+</div>
+{% endblock %}

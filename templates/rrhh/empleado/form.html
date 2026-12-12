@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ titulo }}</h1>
+<form method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+
+  <div class="card mb-3"><div class="card-header bg-white fw-semibold">Datos personales</div>
+    <div class="card-body"><div class="row g-3">
+      {% include "rrhh/empleado/_campo.html" with field=form.apellido1 col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.apellido2 col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.nombre1 col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.nombre2 col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.cedula col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.extension col=2 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.fecha_nac col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.lugar_nacimiento col=4 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.sexo col=2 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.estado_civil col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.foto col=4 %}
+    </div></div></div>
+
+  <div class="card mb-3"><div class="card-header bg-white fw-semibold">Contacto</div>
+    <div class="card-body"><div class="row g-3">
+      {% include "rrhh/empleado/_campo.html" with field=form.direccion col=6 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.ciudad col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.provincia col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.email col=6 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.telefono col=3 %}
+    </div></div></div>
+
+  <div class="card mb-3"><div class="card-header bg-white fw-semibold">Datos laborales</div>
+    <div class="card-body"><div class="row g-3">
+      {% include "rrhh/empleado/_campo.html" with field=form.cargo col=4 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.fecha_ingreso col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.sueldo_basico col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.afp col=2 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.tipo_personal col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.tipo_contrato col=3 %}
+      {% include "rrhh/empleado/_campo.html" with field=form.fecha_fin_contrato col=3 %}
+    </div></div></div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar empleado</button>
+    <a class="btn btn-outline-secondary" href="{% url 'empleado_list' %}">Cancelar</a>
+  </div>
+</form>
+<script>
+(function () {
+  const t = document.getElementById('id_tipo_contrato'), f = document.getElementById('id_fecha_fin_contrato');
+  function sync() {
+    const indefinido = t.value === 'Indefinido';
+    if (indefinido) f.value = '';
+    f.disabled = indefinido;
+  }
+  t.addEventListener('change', sync); sync();
+})();
+</script>
+{% endblock %}

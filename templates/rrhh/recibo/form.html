@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Recibo de sueldo{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Recibo de sueldo</h1>
+<form method="get" action="{% url 'recibo_pdf' %}" target="_blank" style="max-width: 680px;">
+  <div class="card mb-3"><div class="card-body"><div class="row g-3">
+    <div class="col-md-12"><label class="form-label" for="empleado">Empleado</label>
+      <select class="form-select" name="empleado" id="empleado" required>
+        {% if not solo_uno %}<option value="">— Elegir —</option>{% endif %}
+        {% for e in empleados %}<option value="{{ e.pk }}">{{ e.nombre_completo }}{% if not e.esta_activo %} (inactivo){% endif %}</option>{% endfor %}
+      </select></div>
+    <div class="col-md-6"><label class="form-label" for="mes">Mes</label>
+      <select class="form-select" name="mes" id="mes">{% for n, nombre in meses %}<option value="{{ n }}" {% if n == mes_sel %}selected{% endif %}>{{ nombre }}</option>{% endfor %}</select></div>
+    <div class="col-md-6"><label class="form-label" for="anio">Año</label>
+      <input class="form-control" type="number" name="anio" id="anio" value="{{ anio_sel }}" min="2000" max="2100"></div>
+    <p class="text-secondary small mb-0">Se genera un PDF con el <strong>original y la copia</strong> para firma. Solo está disponible si la planilla de ese mes ya fue generada.</p>
+  </div></div></div>
+  <button class="btn btn-primary"><i class="bi bi-file-earmark-pdf me-1"></i>Generar recibo (PDF)</button>
+</form>
+{% endblock %}

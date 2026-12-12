@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Contratos{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Contratos</h1>
+{% if n_por_vencer or n_vencidos %}
+<div class="alert alert-danger d-flex align-items-center gap-2">
+  <i class="bi bi-exclamation-triangle-fill"></i>
+  <div>{% if n_por_vencer %}<strong>{{ n_por_vencer }}</strong> contrato{{ n_por_vencer|pluralize }} por vencer en {{ dias_alerta }} días.{% endif %}
+  {% if n_vencidos %} <strong>{{ n_vencidos }}</strong> ya venció/vencieron.{% endif %}</div>
+</div>
+{% endif %}
+<form class="row g-2 mb-3 align-items-center" hx-get="{% url 'contrato_list' %}" hx-target="#tabla-contratos" hx-trigger="input delay:300ms, submit" hx-push-url="true">
+  <div class="col-md-5 col-lg-4"><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Buscar por nombre" autocomplete="off" aria-label="Buscar"></div>
+  <div class="col-md-3 col-lg-2">
+    <select name="tipo" class="form-select" aria-label="Tipo de contrato">
+      <option value="">Todos los tipos</option>
+      {% for v, l in tipos %}<option value="{{ v }}" {% if tipo == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox" name="alerta" value="1" id="f-alerta" {% if alerta %}checked{% endif %}>
+    <label class="form-check-label" for="f-alerta">Solo por vencer o vencidos</label></div></div>
+</form>
+<div id="tabla-contratos">{% include "rrhh/contrato/_tabla.html" %}</div>
+{% endblock %}

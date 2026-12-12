@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reportes{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Reportes oficiales en Excel</h1>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <form method="get" action="{% url 'reportes_descargar' %}" class="card p-4">
+      <div class="row g-3">
+        <div class="col-12"><label class="form-label" for="id_tipo">{{ form.tipo.label }}</label>{{ form.tipo }}</div>
+        <div class="col-md-5"><label class="form-label" for="id_mes">Mes</label>{{ form.mes }}</div>
+        <div class="col-md-3"><label class="form-label" for="id_anio">Año</label>{{ form.anio }}</div>
+        <div class="col-md-4"><label class="form-label" for="id_personal">Personal</label>{{ form.personal }}</div>
+        <div class="col-12" id="bloque-afp" hidden><label class="form-label" for="id_afp">AFP</label>{{ form.afp }}</div>
+        <div class="col-12"><button class="btn btn-success"><i class="bi bi-file-earmark-excel me-1"></i>Descargar Excel</button></div>
+      </div>
+      <p class="text-secondary small mt-3 mb-0">Se generan a partir de la <strong>planilla ya generada</strong> del mes. Si no existe, el sistema te lo indica.
+        {% if not perms.rrhh.ver_datos_sensibles %}Tu rol ve la cédula de identidad como <code>***</code>.{% endif %}</p>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="card"><div class="card-header bg-white fw-semibold">Planillas disponibles</div>
+      <ul class="list-group list-group-flush">
+        {% for p in planillas %}<li class="list-group-item d-flex justify-content-between"><span>{{ p.mes|stringformat:"02d" }}/{{ p.anio }}</span><span class="text-secondary">{{ p.get_tipo_display }}</span></li>
+        {% empty %}<li class="list-group-item text-secondary">Aún no hay planillas generadas.</li>{% endfor %}
+      </ul></div>
+  </div>
+</div>
+<script>
+(function () {
+  var tipo = document.getElementById('id_tipo'), bloque = document.getElementById('bloque-afp');
+  function sync() { bloque.hidden = tipo.value !== 'afp'; }
+  tipo.addEventListener('change', sync); sync();
+})();
+</script>
+{% endblock %}

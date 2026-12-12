@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo|default:'Calcular aguinaldo / prima' }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ titulo|default:"Calcular Aguinaldo o Prima" }}</h1>
+<form method="post" novalidate style="max-width: 760px;">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="card mb-3"><div class="card-body"><div class="row g-3">
+    {% include "rrhh/empleado/_campo.html" with field=form.empleado col=6 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.gestion col=3 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.tipo col=3 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.dias_trabajados col=6 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.porcentaje_utilidad col=6 %}
+    {% if form.dias_trabajados.help_text %}<div class="form-text">{{ form.dias_trabajados.help_text }}</div>{% endif %}
+    {% if form.porcentaje_utilidad.help_text %}<div class="form-text">{{ form.porcentaje_utilidad.help_text }}</div>{% endif %}
+    <div class="col-12"><div class="alert alert-light border small mb-0">
+      <strong>Aguinaldo</strong> = último sueldo ÷ 360 × días trabajados (sin impuesto).<br>
+      <strong>Prima</strong> = (último sueldo ÷ 360 × días) × 25% × (% utilidad ÷ 100) − 13% de impuesto.<br>
+      El último sueldo es el sueldo básico actual del empleado.</div></div>
+  </div></div></div>
+  <div class="d-flex gap-2"><button class="btn btn-primary">{% if object %}Recalcular y guardar{% else %}Calcular y guardar{% endif %}</button>
+    <a class="btn btn-outline-secondary" href="{% url 'aguinaldo_list' %}">Cancelar</a></div>
+</form>
+{% endblock %}

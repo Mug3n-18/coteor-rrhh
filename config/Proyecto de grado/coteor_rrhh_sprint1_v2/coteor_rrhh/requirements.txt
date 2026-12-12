@@ -1,0 +1,7 @@
+Django>=4.2,<5.0
+mysqlclient>=2.2        # Linux/macOS (Windows: ver requirements-windows.txt)
+Pillow>=10.0
+python-dotenv>=1.0
+openpyxl>=3.1           # Sprint 4: Excel OVT/AFP/CNS y planilla
+WeasyPrint>=61.0        # Sprint 3: recibos PDF (en Windows requiere GTK3 runtime)
+reportlab>=4.0         # respaldo del recibo PDF si WeasyPrint no está disponible

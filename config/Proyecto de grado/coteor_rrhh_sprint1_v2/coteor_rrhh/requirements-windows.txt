@@ -1,0 +1,8 @@
+Django>=4.2,<5.0
+PyMySQL>=1.1            # reemplaza a mysqlclient (no requiere compilar)
+cryptography>=42.0      # necesario para el login caching_sha2_password de MySQL 8
+Pillow>=10.0
+python-dotenv>=1.0
+openpyxl>=3.1
+WeasyPrint>=61.0
+reportlab>=4.0         # respaldo del recibo PDF si WeasyPrint no está disponible

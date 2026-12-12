@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Eliminar planilla{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width: 600px;">
+  <h1 class="h5">Eliminar planilla {{ object.mes|stringformat:"02d" }}/{{ object.anio }} ({{ object.get_tipo_display }})</h1>
+  <p class="text-secondary">Se borrarán la planilla y sus {{ object.detalles.count }} detalle(s) para poder generarla de nuevo. La acción queda registrada en Auditoría.</p>
+  <form method="post" class="d-flex gap-2">{% csrf_token %}
+    <button class="btn btn-danger">Sí, eliminar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'planilla_detail' object.pk %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

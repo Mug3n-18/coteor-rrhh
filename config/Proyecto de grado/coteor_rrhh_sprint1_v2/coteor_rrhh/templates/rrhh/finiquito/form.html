@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Nuevo finiquito{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Nuevo finiquito</h1>
+<form method="post" novalidate style="max-width: 760px;">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="card mb-3"><div class="card-body"><div class="row g-3">
+    {% include "rrhh/empleado/_campo.html" with field=form.empleado col=8 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.fecha_retiro col=4 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.motivo col=12 %}
+    {% include "rrhh/empleado/_campo.html" with field=form.porcentaje_utilidad col=6 %}
+    <div class="col-12"><div class="form-text">{{ form.porcentaje_utilidad.help_text }}</div></div>
+    <div class="col-12"><div class="alert alert-warning small mb-0">Al guardar, el empleado pasará automáticamente a estado <strong>INACTIVO</strong> (no se borra: su historial se conserva).</div></div>
+  </div></div></div>
+  <div class="d-flex gap-2"><button class="btn btn-danger">Generar finiquito y dar de baja</button>
+    <a class="btn btn-outline-secondary" href="{% url 'finiquito_list' %}">Cancelar</a></div>
+</form>
+{% endblock %}

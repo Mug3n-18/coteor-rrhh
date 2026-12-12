@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Finiquitos{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0">Finiquitos</h1>
+  {% if perms.rrhh.add_finiquito %}<a class="btn btn-primary" href="{% url 'finiquito_create' %}"><i class="bi bi-plus-lg me-1"></i>Nuevo finiquito</a>{% endif %}
+</div>
+<div class="card"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Empleado</th><th>Fecha de retiro</th><th class="text-end">Aguinaldo prop.</th><th class="text-end">Prima prop.</th>
+      <th class="text-end">Indemnización</th><th class="text-end">Total a pagar</th><th></th></tr></thead>
+    <tbody>
+    {% for f in finiquitos %}
+      <tr><td>{{ f.empleado.nombre_completo }}</td><td>{{ f.fecha_retiro|date:"d/m/Y" }}</td>
+        <td class="text-end">{{ f.aguinaldo_proporcional|floatformat:"2g" }}</td><td class="text-end">{{ f.prima_proporcional|floatformat:"2g" }}</td>
+        <td class="text-end">{{ f.indemnizacion|floatformat:"2g" }}</td><td class="text-end fw-semibold">{{ f.total_pagar|floatformat:"2g" }}</td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'finiquito_detail' f.pk %}">Ver</a></td></tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-secondary py-4">No hay finiquitos registrados.</td></tr>{% endfor %}
+    </tbody></table></div></div>
+{% endblock %}
